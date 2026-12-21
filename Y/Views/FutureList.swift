@@ -117,7 +117,7 @@ struct FutureList: View {
             futureCategories = categories.map { category in
                 let futureSubs = category.subscriptions.map { subscription in
                     FutureSubscription(
-                        name: subscription.name,
+                        name: subscription.title,
                         nextPaymentDate: subscription.nextPaymentDate,
                         periodicity: subscription.periodicity,
                         price: subscription.price,
@@ -161,7 +161,7 @@ struct FutureSubscriptionRow: View {
             Text(subscription.nextPaymentDate.formatted(.dateTime.day().month()))
                 .foregroundStyle(.secondary)
             HStack(spacing: 4) {
-                Text(futureBalance.formatted(.number.precision(.fractionLength(0))))
+                Text(futureBalance.formatted(.number.precision(.fractionLength(2))))
                 Text("/")
                     .foregroundStyle(.secondary)
                 Text("\(subscription.price.formatted()) \(currencyCode)")

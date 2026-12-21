@@ -76,7 +76,7 @@ struct SubscriptionList: View {
             
             .sheet(item: $selectedSubscription) { item in
                 NavigationStack {
-                    SubscriptionEdit(subscription: item)
+                    SubscriptionEdit(subscription: item, isNew: true)
                 }
             }
             
@@ -98,19 +98,12 @@ struct SubscriptionList: View {
         .refreshable {
             updateAllNextPaymentDates()
         }
-        
-        
-    }
-    
-    func addSubscription() {
-        let newSubscription = SubscriptionModel(name: "Netflix", price: 29, nextPaymentDate: setDate(2025, 3, 31), periodicity: 3)
-        modelContext.insert(newSubscription)
-        selectedSubscription = newSubscription
     }
     
     func addSubitem(category: CategoryModel) {
-        let newSubscription = SubscriptionModel(name: "Netflix", price: 29, nextPaymentDate: setDate(2025, 3, 31), periodicity: 3)
+        let newSubscription = SubscriptionModel(title: "", price: 0, nextPaymentDate: Date(), periodicity: 1)
         category.subscriptions.append(newSubscription)
+        modelContext.insert(newSubscription)
         selectedSubscription = newSubscription
     }
     
@@ -124,7 +117,6 @@ struct SubscriptionList: View {
     private func createCategory() {
         let categoriesCount = categories.count
         let newCategory = CategoryModel(sortOrder: categoriesCount)
-        newCategory.name = "Test"
         modelContext.insert(newCategory)
         selectedCategory = newCategory
     }
@@ -136,7 +128,7 @@ struct SubscriptionRowLabel: View {
     
     var body: some View {
         HStack {
-            Text(subscription.name)
+            Text(subscription.title)
             Spacer()
             Text(subscription.nextPaymentDate.formatted(.dateTime.day().month()))
                 .foregroundStyle(.secondary)

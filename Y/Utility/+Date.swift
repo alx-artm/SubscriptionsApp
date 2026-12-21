@@ -1,6 +1,6 @@
 //
 //  +Date.swift
-//  testFunc
+//  Y
 //
 // 
 //
@@ -8,7 +8,6 @@
 import Foundation
 
 let calendar = Calendar.current
-let formatter = DateFormatter()
 
 extension Date {
     

@@ -56,18 +56,3 @@ struct DataView: View {
         Text("Month Average: \(average(items: subscriptions).formatted(.number.precision(.fractionLength(2))))")
     }
 }
-
-
-
-// Q1 Week, total
-//var totalPayThisWeek: Double {
-//    subscriptions.filter { $0.isPaymentWeek }.reduce(0) {
-//        $0 + $1.price
-//    }
-//}
-
-
-// Q2, (Q3 - Q1) Calculates how much is left to pay this month, excluding the current week
-//    private var howMuchLeftToPayThisMonth: Double {
-//        totalPayThisMonth - totalPayThisWeek
-//    }

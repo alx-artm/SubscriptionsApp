@@ -9,7 +9,7 @@ import SwiftUI
 import SwiftData
 
 struct ContentView: View {
-    @State private var selectedDate: Date = setDate(2025, 8, 1)
+    @State private var selectedDate: Date = Date().monthStart()
     
     var body: some View {
         TabView {
@@ -17,24 +17,8 @@ struct ContentView: View {
                 SubscriptionList()
             }
             Tab("Future", systemImage: "square") {
-                HStack {
-                    ForEach(1...6, id: \.self) { month in
-                        Button("\(month)") {
-                            selectedDate = setDate(2025, month, 1)
-                        }
-                    }
-                    .buttonStyle(.bordered)
-                }
-                HStack {
-                    ForEach(7...12, id: \.self) { month in
-                        Button("\(month)") {
-                            selectedDate = setDate(2025, month, 1)
-                        }
-                    }
-                    .buttonStyle(.bordered)
-                }
-                DatePicker("Date", selection: $selectedDate, displayedComponents: .date)
-                    .padding()
+                DatePicker("Date", selection: $selectedDate, in: Date()...Date.distantFuture, displayedComponents: .date)
+                    .padding(.horizontal, 32)
                 FutureList(selectedDate: selectedDate)
             }
         }

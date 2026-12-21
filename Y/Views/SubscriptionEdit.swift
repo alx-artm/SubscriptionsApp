@@ -13,11 +13,19 @@ struct SubscriptionEdit: View {
     @Environment(\.modelContext) var modelContext
     @Bindable var subscription: SubscriptionModel
     @Query(sort: \CategoryModel.name) private var categories: [CategoryModel]
+    @FocusState private var isTitleFocused: Bool
+    var isNew: Bool = false
     
     var body: some View {
         Form{
-            Section("Name") {
-                TextField("name", text: $subscription.name)
+            Section("Title") {
+                TextField("Title", text: $subscription.title)
+                    .focused($isTitleFocused)
+                    .onAppear {
+                        if isNew {
+                            isTitleFocused = true
+                        }
+                    }
             }
             
             Section("Price") {
@@ -38,13 +46,13 @@ struct SubscriptionEdit: View {
                 }
             }
             
-            Section("#DEBUG"){
+            Section("Set Aside"){
                 Text("Balance: \(subscription.balance.formatted(.number.precision (.fractionLength(2))))")
             }
         }
         .listSectionSpacing(0)
         
-        .navigationTitle("Edit subscription")
+        .navigationTitle(isNew ? "New subscription" : "Edit subscription")
         .navigationBarTitleDisplayMode(.inline)
         
         .safeAreaInset(edge: .bottom, content: {
@@ -64,11 +72,26 @@ struct SubscriptionEdit: View {
                 Menu {
                     Button("Delete", systemImage: "trash", role: .destructive) {
                         modelContext.delete(subscription)
-                        try! modelContext.save()
+                        do {
+                            try modelContext.save()
+                        } catch {
+                            print("Something went wrong:", error)
+                        }
                         dismiss()
                     }
                 } label: {
                     Image(systemName: "ellipsis")
+                }
+            }
+        }
+        .onDisappear {
+            subscription.normalizeTitle()
+            if isNew && subscription.title.isEmpty {
+                modelContext.delete(subscription)
+                do {
+                    try modelContext.save()
+                } catch {
+                    print("Something went wrong:", error)
                 }
             }
         }

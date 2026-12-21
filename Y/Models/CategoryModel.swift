@@ -1,5 +1,5 @@
 //
-//  SubscriptionGroupModel.swift
+//  CategoryModel.swift
 //  Y
 //
 //  Created by Alex on 18.03.25.
@@ -27,7 +27,7 @@ class CategoryModel {
         }
     }
     
-    init(name: String = "Noname", sortOrder: Int = 0) {
+    init(name: String = "", sortOrder: Int = 0) {
         self.name = name
         self.sortOrder = sortOrder
     }
