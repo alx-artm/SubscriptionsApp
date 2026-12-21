@@ -35,7 +35,7 @@ class CategoryModel {
 
 extension CategoryModel {
     static let sampleData = [
-        CategoryModel(name: "Saveli", sortOrder: 0),
+        CategoryModel(name: "Lifestyle", sortOrder: 0),
         CategoryModel(name: "Entertainment", sortOrder: 1),
         CategoryModel(name: "Utility", sortOrder: 2),
         CategoryModel(name: "Office", sortOrder: 3),
